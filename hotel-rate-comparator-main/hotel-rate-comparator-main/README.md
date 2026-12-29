@@ -213,15 +213,7 @@ cd backend && NODE_OPTIONS=--experimental-vm-modules npm test
 - One supplier takes more than 5 seconds → times out/cancels slow activity, returns the other
 - User cancels request mid-way → stops workflow gracefully
 
-## Troubleshooting
 
-- **`temporal` is not recognized after updating `PATH`:** Completely close and reopen all VS Code and terminal windows so the updated environment variables are loaded.
-- **`ts-node` is not recognized:** Make sure you ran `npm install` inside the `backend` folder before running `npm run dev:server`.
-- **Jest `beforeAll` 30-second timeout on first run:** Temporal downloads a local test server binary the first time tests run. If your network is slow or resets the download, increase the `beforeAll` hook timeout in `backend/tests/hotelSearch.workflow.test.ts` to `120000` (2 minutes):
-  ```typescript
-  beforeAll(async () => {
-    testEnv = await TestWorkflowEnvironment.createTimeSkipping();
-  }, 120000);
   ```
 
 ## Known Limitations & Assumptions
